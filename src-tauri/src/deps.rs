@@ -14,7 +14,7 @@ use xz2::read::XzDecoder;
 const PYTHON_RELEASE: &str = "20241206";
 const PYTHON_VERSION: &str = "3.12.8";
 const PLAYWRIGHT_VERSION: &str = "1.49.1";
-const ARIA2_DEB_VERSION: &str = "1.37.0-1";
+const ARIA2_DEB_VERSION: &str = "1.37.0+debian-4+b1";
 const ARIA2_WIN_VERSION: &str = "1.37.0";
 
 #[derive(Debug, Clone, Serialize)]
