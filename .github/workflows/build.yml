@@ -80,13 +80,12 @@ jobs:
             src-tauri/target/**/release/bundle/**/*.msi
             src-tauri/target/**/release/bundle/**/*.dmg
 
-  release:
-    name: Publish GitHub Release
+  release-public:
+    name: Publish Public Release
     needs: build
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+
     steps:
       - name: Download build artifacts
         uses: actions/download-artifact@v4
@@ -95,8 +94,13 @@ jobs:
           merge-multiple: true
           path: release-assets
 
-      - name: Create GitHub Release
+      - name: Publish Release To Public Repository
         uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
         with:
+          repository: tHyenigmatiC/MediaBridge
+          tag_name: ${{ github.ref_name }}
           generate_release_notes: true
           files: release-assets/**/*
+
