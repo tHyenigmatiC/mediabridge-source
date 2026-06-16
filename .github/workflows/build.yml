@@ -96,11 +96,11 @@ jobs:
 
       - name: Publish Release To Public Repository
         uses: softprops/action-gh-release@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.PUBLIC_REPO_TOKEN }}
         with:
           repository: tHyenigmatiC/MediaBridge
+          token: ${{ secrets.PUBLIC_REPO_TOKEN }}
           tag_name: ${{ github.ref_name }}
-          generate_release_notes: true
+          generate_release_notes: false
+          body: Automated release build.
           files: release-assets/**/*
 
