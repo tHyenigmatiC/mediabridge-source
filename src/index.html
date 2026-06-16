@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaBridge</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>MediaBridge</span>
+      </div>
+      
+      <nav>
+        <button class="nav-btn active" data-view="download">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download
+        </button>
+        <button class="nav-btn" data-view="queue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Queue
+          <span class="badge" id="queue-badge">0</span>
+        </button>
+        <button class="nav-btn" data-view="history">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          History
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.24 4.24l-4.24-4.24M6.34 6.34L2.1 2.1"/>
+          </svg>
+          Settings
+        </button>
+      </nav>
+      
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="stat-downloaded">0</span>
+          <span class="stat-label">Downloaded</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-queued">0</span>
+          <span class="stat-label">Queued</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Download View -->
+      <div class="view active" id="view-download">
+        <header class="view-header">
+          <h1>New Download</h1>
+          <p>Paste a Google Drive video link or drag & drop</p>
+        </header>
+        
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-content">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p>Drag & drop Google Drive links here</p>
+            <span>or paste from clipboard</span>
+          </div>
+        </div>
+        
+        <!-- URL Input -->
+        <div class="input-section">
+          <div class="input-group">
+            <input 
+              type="text" 
+              id="drive-url" 
+              placeholder="https://drive.google.com/file/d/..."
+              autocomplete="off"
+            />
+            <button id="paste-btn" class="btn-icon" title="Paste from clipboard">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+              </svg>
+            </button>
+            <button id="detect-btn" class="btn-primary">
+              <span class="spinner hidden"></span>
+              <span class="text">Analyze Media</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Profile Selection -->
+        <div class="section hidden" id="profile-section">
+          <h2>Select Chrome Profile</h2>
+          <div class="profiles-grid" id="profiles-list"></div>
+        </div>
+        
+        <!-- Stream Preview -->
+        <div class="section hidden" id="preview-section">
+          <h2>Media Preview</h2>
+          <div class="stream-cards">
+            <div class="stream-card">
+              <div class="stream-icon">🎵</div>
+              <div class="stream-info">
+                <span class="stream-label">Audio</span>
+                <span class="stream-status" id="audio-status">Waiting...</span>
+              </div>
+            </div>
+            <div class="stream-card">
+              <div class="stream-icon">🎬</div>
+              <div class="stream-info">
+                <span class="stream-label">Video</span>
+                <span class="stream-status" id="video-status">Waiting...</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="capture-progress hidden" id="capture-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="capture-fill"></div>
+            </div>
+            <span class="progress-text" id="capture-text">Launching Chrome...</span>
+          </div>
+          
+          <div class="actions">
+            <button id="add-queue-btn" class="btn-primary hidden">
+              Add to Queue
+            </button>
+            <button id="download-now-btn" class="btn-secondary hidden">
+              Download Now
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Queue View -->
+      <div class="view" id="view-queue">
+        <header class="view-header queue-header">
+          <div>
+            <h1>Download Queue</h1>
+            <p id="queue-subtitle">Active and finished downloads</p>
+          </div>
+          <div class="queue-actions">
+            <button id="pause-queue-btn" class="btn-text">Pause Queue</button>
+            <button id="resume-queue-btn" class="btn-text hidden">Resume Queue</button>
+            <button id="clear-completed-btn" class="btn-text">Clear Queue</button>
+          </div>
+        </header>
+        <div class="queue-list list-panel" id="queue-list">
+          <div class="empty-state">
+            <p>No downloads in queue</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- History View -->
+      <div class="view" id="view-history">
+        <header class="view-header history-header">
+          <div>
+            <h1>Download History</h1>
+            <p id="history-subtitle">Past downloads and their status</p>
+          </div>
+        </header>
+        <div class="history-list list-panel" id="history-list">
+          <div class="empty-state">
+            <p>No downloads yet</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings View -->
+      <div class="view" id="view-settings">
+        <header class="view-header">
+          <h1>Settings</h1>
+        </header>
+        
+        <div class="settings-form">
+          <div class="setting">
+            <label>Download Directory</label>
+            <div class="input-with-button">
+              <input type="text" id="setting-download-dir" readonly />
+              <button id="browse-dir-btn" class="btn-secondary">Browse</button>
+            </div>
+          </div>
+          
+          <div class="setting">
+            <label>Max Concurrent Downloads</label>
+            <input type="range" id="setting-concurrent" min="1" max="5" value="2" />
+            <span class="setting-value" id="concurrent-value">2</span>
+          </div>
+          
+          <div class="setting">
+            <label>Transfer Workers</label>
+            <input type="range" id="setting-transfer-workers" min="1" max="16" value="4" />
+            <span class="setting-value" id="transfer-workers-value">4</span>
+            <p class="setting-hint">Parallel workers per file. Lower is safer; higher is faster.</p>
+          </div>
+          
+          <div class="setting">
+            <label>Rate Limit</label>
+            <select id="setting-rate-limit">
+              <option value="5M">5 MB/s</option>
+              <option value="10M" selected>10 MB/s</option>
+              <option value="20M">20 MB/s</option>
+              <option value="50M">50 MB/s</option>
+              <option value="0">Unlimited</option>
+            </select>
+          </div>
+          
+          <div class="setting checkbox">
+            <input type="checkbox" id="setting-auto-start" checked />
+            <label for="setting-auto-start">Auto-start downloads when added</label>
+          </div>
+          
+          <div class="setting">
+            <label>Default Chrome Profile</label>
+            <select id="setting-default-profile">
+              <option value="">Ask every time</option>
+            </select>
+            <p class="setting-hint">When set, media analysis skips profile selection and uses this Chrome profile automatically.</p>
+          </div>
+
+          <div class="setting">
+            <label>Dependencies</label>
+            <ul class="setup-status-list settings-deps-list" id="settings-deps-list"></ul>
+            <button id="setup-deps-btn" class="btn-secondary">Install / Verify Dependencies</button>
+            <p class="setting-hint">Python, FFmpeg, and aria2 are downloaded automatically. Google Chrome must be installed separately.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="modal hidden" id="details-modal">
+      <div class="modal-backdrop" id="details-backdrop"></div>
+      <div class="modal-panel">
+        <header class="modal-header">
+          <h2>Download Details</h2>
+          <button class="item-btn" id="details-close" title="Close">✕</button>
+        </header>
+        <div class="modal-body">
+          <div class="details-meta" id="details-meta"></div>
+          <pre class="details-log" id="details-content"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- First-run dependency setup -->
+    <div class="setup-overlay hidden" id="setup-overlay">
+      <div class="setup-panel">
+        <h2>Setting up MediaBridge</h2>
+        <p id="setup-message">Checking dependencies...</p>
+        <div class="progress-bar setup-progress-bar">
+          <div class="progress-fill" id="setup-fill"></div>
+        </div>
+        <ul class="setup-status-list" id="setup-status-list"></ul>
+        <div class="setup-actions hidden" id="setup-actions">
+          <button id="setup-retry-btn" class="btn-primary">Retry Setup</button>
+          <button id="setup-continue-btn" class="btn-secondary hidden">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

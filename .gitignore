@@ -1,0 +1,163 @@
+# =========================================================
+# Dependencies
+# =========================================================
+
+node_modules/
+.venv/
+venv/
+env/
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# =========================================================
+# Frontend build
+# =========================================================
+
+dist/
+dist-ssr/
+*.local
+
+# =========================================================
+# Rust / Tauri
+# =========================================================
+
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Keep Cargo.lock committed for desktop apps
+# Cargo.lock
+
+# Tauri updater keys
+*.key
+*.key.pub
+
+# =========================================================
+# Playwright
+# =========================================================
+
+playwright-report/
+test-results/
+
+# =========================================================
+# Logs
+# =========================================================
+
+logs/
+*.log
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# =========================================================
+# Environment & Secrets
+# =========================================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+
+credentials.json
+secrets.json
+
+# =========================================================
+# Local Runtime Data
+# =========================================================
+
+cache/
+.cache/
+
+tmp/
+temp/
+
+artifacts/
+
+downloads/
+history/
+
+# Media generated during testing
+*.mp4
+*.m4a
+*.webm
+*.ts
+
+# =========================================================
+# Chrome / Browser Profiles
+# =========================================================
+
+chrome-profile/
+profiles/
+user-data/
+browser-data/
+
+# Playwright browsers if installed locally
+ms-playwright/
+
+# =========================================================
+# OS Files
+# =========================================================
+
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.LSOverride
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+$RECYCLE.BIN/
+
+# =========================================================
+# Editors / IDEs
+# =========================================================
+
+.vscode/*
+!.vscode/extensions.json
+
+.idea/
+
+*.swp
+*.swo
+*~
+
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# =========================================================
+# Coverage / Testing
+# =========================================================
+
+coverage/
+.nyc_output/
+
+# =========================================================
+# Archives / Release Artifacts
+# =========================================================
+
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+release/
+build/
